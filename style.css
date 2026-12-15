@@ -1,94 +1,131 @@
-html, body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #9253f8;
-}
-h1{
-    text-align: center;
-    color: #fff;
-}
-#calculator {
-    width: 300px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 25px;
-    background-color: #012b48;
+:root {
+  --bg-page: #121214;
+  --bg-calculator: #1c1c1e;
+  --bg-display: #141416;
+
+  --btn-number: #2c2c2e;
+  --btn-number-hover: #3a3a3c;
+
+  --btn-utility: #3a3a3c;
+  --btn-utility-hover: #48484a;
+
+  --btn-operator: #ff9f0a;
+  --btn-operator-hover: #ffb340;
+
+  --text-primary: #ffffff;
+  --text-secondary: #98989f;
+  --text-utility: #e5e5ea;
+  --border-subtle: rgba(255, 255, 255, 0.08);
 }
 
-#display {
-    width: 100%;
-    padding: 10px;
-    height: 80px;
-    display: flex;
-    box-sizing: border-box;
-    margin-bottom: 10px;
-    border-radius: 5px;
+* {
+  box-sizing: border-box;
 }
 
-input[type="text"] {
-    width: 100%;
-    height: auto;
-    flex: 1;
-    text-align: right;
-    border-radius: 5px;
-    background-color: #cfcfcf;
+body {
+  background-color: var(--bg-page);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-#buttons {
-    padding: 10px;
-    display: flex;
-    gap: 10px;
-    width: auto;
-    box-sizing: border-box;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin: 10px;
+.calculator {
+  background-color: var(--bg-calculator);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  width: 340px;
 }
 
-#row1,
-#row2,
-#row3,
-#row4,
-#row5 {
-    width: 100%;
-    box-sizing: border-box;
-    font-size: 18px;
-    border-radius: 5px;
-    border: none;
-    display: flex;
-    gap: 10px;
+.display {
+  background-color: var(--bg-display);
+  color: var(--text-primary);
+  text-align: right;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.small-operation {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  min-height: 1.4rem;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.big-operation {
+  color: var(--text-primary);
+  font-size: 2.75rem;
+  font-weight: 300;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
 
 button {
-    font-size: 25px;
-    padding: 10px;
-    cursor: pointer;
-    height: 100%;
-    flex: 1;
-    border-radius: 5px;
-    background-color: #353535;
-    color: #f0f0f0
+  background-color: var(--btn-number);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
 }
 
-#row5 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+button:hover {
+  background-color: var(--btn-number-hover);
 }
 
-.zero {
-    grid-column: span 2;
+button:active {
+  transform: scale(0.95);
 }
-.operator {
-    background-color: #f0a500;
-    color: #333;
+
+.btn-utility {
+  background-color: var(--btn-utility);
+  color: var(--text-utility);
 }
-.equal {
-    background-color: #00b894;
-    color: #333;
+
+.btn-utility:hover {
+  background-color: var(--btn-utility-hover);
 }
-.function {
-    background-color: #d63031;
-    color: #333;
+
+.btn-operator {
+  background-color: var(--btn-operator);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-operator:hover {
+  background-color: var(--btn-operator-hover);
+}
+
+.clear-btn {
+  background-color: rgba(255, 69, 58, 0.18);
+  color: #ff453a;
+}
+
+.clear-btn:hover {
+  background-color: rgba(255, 69, 58, 0.28);
 }

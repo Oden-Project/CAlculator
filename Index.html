@@ -1,55 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calculator</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <h1>CALCULATOR</h1>
-    <div id="calculator">
-        <div id="display">
-            <input type="text" id="result" readonly />
-        </div>
-        <div id="buttons">
-            <div id="row1">
-                <button class="function">AC</button>
-                <button class="function">⌫</button>
-                <button class="function">+/-</button>
-                <button class="operator">÷</button>
-            </div>
-            <div id="row2">
-                <button>7</button>
-                <button>8</button>
-                <button>9</button>
-                <button class="operator">×</button>
-            </div>
-            <div id="row3">
-                <button>4</button>
-                <button>5</button>
-                <button>6</button>
-                <button class="operator">-</button>
-            </div>
-            <div id="row4">
-                <button>1</button>
-                <button>2</button>
-                <button>3</button>
-                <button class="operator">+</button>
-            </div>
-            <div id="row5">
-                <button class="zero">0</button>
-                <button>.</button>
-                <button class="equal">=</button>
-            </div>
-
-
-        </div>
+  <main class="calculator" aria-label="Calculator">
+    <div class="display" id="display" role="status" aria-live="polite">
+      <div class="small-operation" id="small-operation">0</div>
+      <div class="big-operation" id="big-operation">0</div>
     </div>
 
-    <script src="script.js"></script>
-</body>
+    <div class="keypad" id="keypad">
+      <!-- Row 1 -->
+      <button type="button" class="btn-utility clear-btn" id="clear-btn">AC</button>
+      <button type="button" class="btn-utility sign-btn" id="sign-btn">+/-</button>
+      <button type="button" class="btn-utility percent-btn" id="percent-btn">%</button>
+      <button type="button" class="btn-operator operators-btn" value="/" aria-label="Divide">&divide;</button>
 
+      <!-- Row 2 -->
+      <button type="button" class="numbers" value="7">7</button>
+      <button type="button" class="numbers" value="8">8</button>
+      <button type="button" class="numbers" value="9">9</button>
+      <button type="button" class="btn-operator operators-btn" value="x" aria-label="Multiply">&times;</button>
+
+      <!-- Row 3 -->
+      <button type="button" class="numbers" value="4">4</button>
+      <button type="button" class="numbers" value="5">5</button>
+      <button type="button" class="numbers" value="6">6</button>
+      <button type="button" class="btn-operator operators-btn" value="-" aria-label="Subtract">-</button>
+
+      <!-- Row 4 -->
+      <button type="button" class="numbers" value="1">1</button>
+      <button type="button" class="numbers" value="2">2</button>
+      <button type="button" class="numbers" value="3">3</button>
+      <button type="button" class="btn-operator operators-btn" value="+" aria-label="Add">+</button>
+
+      <!-- Row 5 -->
+      <button type="button" class="numbers" value="0">0</button>
+      <button type="button" class="point-btn" id="point-btn" value=".">.</button>
+      <button type="button" class="btn-utility back-btn" id="back-btn" aria-label="Backspace">&#9003;</button>
+      <button type="button" class="btn-operator total-btn" id="total-btn" aria-label="Equals">=</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>
